@@ -20,7 +20,7 @@ local function hex64(value)
   return string.format("0x%X", value)
 end
 
-local function capture()
+local function capture(filename, label)
   local ped = safeNative("PLAYER::PLAYER_PED_ID")
   if type(ped) ~= "number" or ped == 0 then
     return vh.notify("OVR Audit: player not ready")
@@ -41,7 +41,8 @@ local function capture()
 
   local lines = {
     "OVR Vehicle Audit 0.1.0",
-    "Time: " .. os.date("%Y-%m-%d %H:%M:%S"),
+    "Capture: " .. tostring(label),
+    "ViceHook ticks: " .. tostring(vh.ticks()),
     "Vehicle handle: " .. tostring(vehicle),
     "Model name: " .. tostring(modelName),
     "ViceHook model key: " .. hex64(key),
@@ -77,12 +78,13 @@ local function capture()
   end
 
   local report = table.concat(lines, "\n") .. "\n"
-  vh.write_file("ovr_vehicle_audit.txt", report)
-  vh.log("OVR Audit captured " .. modelName .. " (" .. hex64(key) .. ") to ovr_vehicle_audit.txt")
-  vh.notify("OVR Audit: report saved in the mod folder")
+  vh.write_file(filename, report)
+  vh.log("OVR Audit captured " .. modelName .. " (" .. hex64(key) .. ") to " .. filename)
+  vh.notify("OVR Audit: saved " .. filename)
 end
 
 local page = vh.page("OVR Vehicle Audit")
 page:info("Read-only diagnostic. It does not change the vehicle.")
-page:action("Capture the vehicle I am driving", capture)
-page:info("Use at Moses' garage, before attempting registration.")
+page:action("Capture accepted vehicle", function() capture("accepted_vehicle.txt", "Moses accepts this vehicle") end)
+page:action("Capture rejected Patriot", function() capture("patriot_rejected.txt", "Moses rejects this Patriot") end)
+page:info("Sit in the target vehicle at Moses' garage, then choose the matching action.")
