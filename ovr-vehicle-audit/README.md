@@ -32,9 +32,9 @@ In game, open ViceMenu (F4) > Lua Mods > OVR Vehicle Audit.
 
 1. Back up the GTA VI save.
 2. Load into Story Mode.
-3. At Moses' garage, sit in a vehicle that the game accepts and select **Capture the vehicle I am driving**.
-4. Repeat with the Patriot that Moses rejects.
-5. Close the game and send both reports, `ovr_vehicle_audit.txt`. Rename each copy clearly before the next capture (for example `accepted-car.txt` and `patriot-rejected.txt`).
+3. At Moses' garage, sit in a vehicle that the game accepts and select **Capture accepted vehicle**.
+4. Sit in the Patriot that Moses rejects and select **Capture rejected Patriot**.
+5. Close the game and send both reports: `accepted_vehicle.txt` and `patriot_rejected.txt`. Both are written into the mod's folder.
 
 The audit only reads game state. It does not call any setter, remove parts, mark a car as stolen, or write to the save.
 
