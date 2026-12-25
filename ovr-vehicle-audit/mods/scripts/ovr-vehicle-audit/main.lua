@@ -17,7 +17,7 @@ end
 
 local function hex64(value)
   if type(value) ~= "number" then return tostring(value) end
-  return string.format("0x%016X", value)
+  return string.format("0x%X", value)
 end
 
 local function capture()
