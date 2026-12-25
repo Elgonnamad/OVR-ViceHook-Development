@@ -1,0 +1,136 @@
+# ViceGarage
+
+<p align="center"><img src="images/banner.jpg" width="800" alt="ViceGarage: 4 lots to buy, 172 spaces for your cars. Supercars in Pegassi Tower at sunset"></p>
+
+A GTA VI **story mode** mod that adds four parking lots you can buy for your cars, inside the game's own garage
+system. Part of the [ViceGarage suite](#part-of-the-vicegarage-suite) of plugins.
+
+- **Buy them in the realty app** on your phone, like the game's own garages. Each one goes on sale as you get further in the story.
+- They are real places you can visit, and your cars stand there. Both characters share them.
+- Their spaces count when you register a car, just like any other garage.
+- Cars you keep there are saved by the game and can be ordered from the game's own car delivery app.
+
+## The lots
+
+| Lot | Where | Spaces | Price | On sale from |
+|---|---|---|---|---|
+| Taco Bomb Lot | Port Gellhorn | 9 | $7,500 | your 2nd home |
+| Crescent Apartment Lot | Bayside | 11 | $85,000 | your 3rd home |
+| The Y Parking Lot | Ocean Beach | 34 | $350,000 | your 4th home |
+| Pegassi Tower | Tequesta Retreat | 118, over five floors | $1,000,000 | your 5th home |
+
+A lot stays on sale, and stays yours, after the story moves you to another home. **Already have the Pegassi Tower garage from an
+earlier version? You keep it**, and it shows as owned in the app.
+
+<p align="center"><img src="images/lots.jpg" width="800" alt="The four lots with cars in them"></p>
+
+## In the realty app
+
+Pick a lot to set it as your destination or to see it on the map. On a lot you own there is also **Set Priority**: that lot gets
+your cars first, and its picture has a star. Until you choose one yourself, the most expensive lot you own comes first.
+
+<p align="center"><img src="images/realty-app.jpg" width="800" alt="The realty app: a lot on sale, the Buy button, the star and Set Priority"></p>
+
+The lots are on the map too, with the cars you keep there and how many spaces are empty.
+
+<p align="center"><img src="images/lots-on-the-map.jpg" width="800" alt="The map with all four lots in the list"></p>
+
+## The ViceGarage app
+
+Your phone has a **ViceGarage** app, shared by the mods of the suite, one tab each. On the Garage tab:
+
+- The price of each lot, from $0 to $10,000,000, as a slider.
+- Select a lot to get it for free, if you don't want to pay, or get all of them at once.
+- Which way your cars are parked: nose out or nose in.
+- Where the cars you put away go: your lots first, or the nearest garage with room, yours or the game's.
+
+<p align="center"><img src="images/app.jpg" width="800" alt="The ViceGarage app on the phone: prices, parking direction and where cars go"></p>
+
+The app needs the menu kit that VISE's installer puts in its `scripts` folder (see below). Without it, the lots work as always and
+the app tells you what is missing.
+
+<p align="center"><img src="images/parking-direction.jpg" width="800" alt="The same car parked nose out and nose in"></p>
+
+<p align="center"><img src="images/stored-vehicles.jpg" width="480" alt="The game's register screen: 3/121 stored vehicles"><br>The count when you register a car, with the 118 new spots in it.</p>
+
+## The way into Pegassi Tower
+
+It's at the pin. The way in is marked PARKING at the foot of the tower.
+
+<p align="center"><img src="images/map.jpg" width="480" alt="The game's map with a pin at Pegassi Tower"></p>
+
+## Part of the ViceGarage suite
+
+ViceGarage is one of a set of plugins that overhaul how the game keeps your cars. Each one works on its own, and they work
+together. More are on the way.
+
+- ViceGarage (this one): four parking lots to buy for your cars, with 172 spaces in all.
+- [ViceGaragePics](https://github.com/vicegarage/ViceGaragePics): a picture of each of your cars in the car delivery app.
+
+## Requires VISE
+
+**This mod does not run without [VISE](https://github.com/letilav0/VISE), version 0.9.1 or later.** VISE is a separate, free
+project that loads mods into the game. Download it from the [VISE releases page](https://github.com/letilav0/VISE/releases)
+and install it first, **with its own installer**: the ViceGarage app uses the menu kit and the script runner it installs.
+
+Versions of this mod up to 0.1.1 were made for ViceHook. From 0.2.0 on it is a VISE plugin and no longer works with ViceHook.
+
+Offline story mode only. This repo contains no game files.
+
+The lots you own, your cars and their spaces are all kept in the game's own save, so a backup of your saves is all you need. Prices,
+the priority, the way cars are parked and where they go are the same for all your saves. They are in `ViceGarage.ini`, next to the mod.
+
+## Before you install
+
+> **Early work in progress. Back up your saves first.**
+
+- **Removing the mod loses the cars parked in its lots.** The save still loads without it, but the lots and the cars in them
+  are missing. Put the mod back before anything is saved and they return. Once the game has saved or autosaved without it, they are
+  gone for good. Before you remove it, back up your saves and make sure no car you want to keep is parked in one of them.
+- **Your saves are copied each time the game starts**, when they have changed since the last copy. The copies are folders named
+  `saves-backup-` and a long number, next to the `saves` folder. The newest ten are kept, and everything from the last three days.
+  To go back to one, close the game and put its contents in the `saves` folder. `vise.log` names each copy.
+- The game's own garages hold 20 cars at most. Pegassi Tower has 118 slots, which the mod adds to the game's data while it runs.
+- The game itself only has room for 40 registered cars in total, counting both characters' cars and the ones in use. One more was
+  never made. From 0.3.2 on, the mod raises that to 400 while it runs.
+- The game's delivery app had room for only 32 entries in one of its lists, which crashed it with many cars. From 0.4.0 on, the
+  mod raises that to 512 while it runs.
+- Your lots fill before the game's own garages, even when one of those is closer, and the lot with the star comes first. If you'd
+  rather have your cars go to the nearest garage with room, as in the game without the mod, choose that in the app. When you
+  register a car, or order one that's kept somewhere else, the car you had goes to the first free space there. When you order
+  a car that's kept in a lot, the one you had takes its space. The game's delivery app doesn't say where each car is parked.
+- Your cars are put out as you arrive at a lot from a distance, as in the game's own garages.
+- The game's own random parked cars stay out of the spaces of a lot you own. Before you buy it, they park there as always.
+- It works together with mods that add items to the game, such as Wardrobe Studio (from 0.2.2 on), and with Parq. If Parq is installed
+  as a VISE package, in the `packages` folder, you need ViceGarage 0.4.1 or later.
+- It only works with game build 1.0.2.1. On any other build it stays off.
+
+## Install
+
+1. **Required:** install [VISE](https://github.com/letilav0/VISE/releases) 0.9.1 or later, with its own installer. It goes in the folder of the program that runs
+   the game, and makes a `plugins` folder there.
+2. Download the zip from this repo's [Releases](https://github.com/vicegarage/vicegarage/releases) page and copy
+   `ViceGarage.asi` into that `plugins` folder. You can also build it yourself (below).
+3. If you had ViceGarage 0.1.1 in a ViceHook mods folder, delete that copy. Your garage and the cars in it carry over.
+4. Start the game and load your story save. The lots are in the realty app on your phone once you have reached their home, and
+   the settings are in the ViceGarage app.
+
+If nothing happens, look for the lines that start with `ViceGarage:` in `vise.log`, next to `vise_core.dll`.
+
+## Build
+
+You need Visual Studio 2022 or later (Desktop development with C++), CMake 3.21+ and git.
+
+```
+git clone https://github.com/vicegarage/vicegarage.git
+cd vicegarage
+cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+cmake --build build --config Release --target ViceGarage
+```
+
+The result is `build\Release\ViceGarage.asi`. It needs nothing else at build time: VISE's plugin header is in `external/vise`.
+
+## Credits
+
+[VISE](https://github.com/letilav0/VISE) (MIT): its plugin header is in `external/vise`, with its licence.
+Not affiliated with Rockstar Games or Take-Two Interactive.
