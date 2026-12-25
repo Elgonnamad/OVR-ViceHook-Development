@@ -137,7 +137,7 @@ void lastEventInfo(void*, char* out, uint32_t capacity) {
 }
 } // namespace
 
-KEROSENE_ADDON_MANIFEST(kAddonId, kAddonName, kAddonVersion, 1);
+KEROSENE_ADDON_MANIFEST("io.github.elgonnamad.ovr", "OVR", "0.1.0", 1);
 
 extern "C" {
 KEROSENE_EXPORT int32_t KEROSENE_CALL kerosene_addon_info(KeroseneAddonInfoV1* out) {
