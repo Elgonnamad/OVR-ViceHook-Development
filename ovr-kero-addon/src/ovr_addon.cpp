@@ -214,12 +214,11 @@ void nearestVehicleInfo(void*, char* out, uint32_t capacity) {
     Entity vehicle{};
     int32_t result = KEROSENE_OK;
     if (!nearestVehicle(vehicle, &result)) {
-        std::snprintf(
-            out,
-            capacity,
-            result == KEROSENE_OK ? "No loaded vehicle within %.0f m" : "World scan unavailable (result %d)",
-            result == KEROSENE_OK ? kNearbyRadiusMetres : static_cast<float>(result)
-        );
+        if (result == KEROSENE_OK) {
+            std::snprintf(out, capacity, "No loaded vehicle within %.0f m", kNearbyRadiusMetres);
+        } else {
+            std::snprintf(out, capacity, "World scan unavailable (result %d)", result);
+        }
         return;
     }
 
